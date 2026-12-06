@@ -1,0 +1,870 @@
+{
+  "info": {
+    "_collection_link": "https://go.postman.co/collection/35369733-ed68545f-74f3-49a4-99e7-75afa2ea0012?source=collection_link",
+    "_exporter_id": "35369733",
+    "_postman_id": "ed68545f-74f3-49a4-99e7-75afa2ea0012",
+    "name": "Algohire QA Assessment – Restful Booker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "TC-API-01 – Get Booking IDs",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-02 – Get Booking by ID",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-02-Variable-Booking-ID-200-OK",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/{{bookingId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-03-Create Booking",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"firstname\": \"Test\",\r\n  \"lastname\": \"Guest\",\r\n  \"totalprice\": 150,\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-12-10\",\r\n    \"checkout\": \"2026-12-12\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.environment.set(\"bookingId\", pm.response.json().bookingid);",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response time is less than 1000ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+              "});",
+              "",
+              "pm.test(\"Response has valid booking structure\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"bookingid\");",
+              "    pm.expect(jsonData).to.have.property(\"booking\");",
+              "    pm.expect(jsonData.booking).to.have.property(\"firstname\", \"Test\");",
+              "    pm.expect(jsonData.booking).to.have.property(\"lastname\", \"Guest\");",
+              "});",
+              ""
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "TC-API-03-Create-Booking-200-OK",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"firstname\": \"Test\",\r\n  \"lastname\": \"Guest\",\r\n  \"totalprice\": 150,\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-12-10\",\r\n    \"checkout\": \"2026-12-12\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-04-Create-Auth Token",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"username\": \"8888\",\r\n  \"password\": \"8888\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "auth"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/auth"
+        }
+      },
+      "response": []
+    },
+    {
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.environment.set(\"token\", pm.response.json().token);",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response time is less than 1000ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+              "});",
+              "",
+              "pm.test(\"Token is present in response\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"token\");",
+              "    pm.expect(jsonData.token).to.be.a(\"string\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "name": "TC-API-04-Create-Auth-Token-200-OK",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"username\": \"8888\",\r\n  \"password\": \"8888\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "auth"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/auth"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-05 – Update Booking",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "admin"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_1abp}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"firstname\": \"Updated\",\r\n  \"lastname\": \"Guest\",\r\n  \"totalprice\": 340,\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-12-10\",\r\n    \"checkout\": \"2026-12-12\"\r\n  },\r\n  \"additionalneeds\": \"Lunch\"\r\n}"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "PUT",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "2037"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/2037"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-05_UpdateBooking_200_OK",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "admin"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_1abp}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"firstname\": \"Updated\",\r\n  \"lastname\": \"Guest\",\r\n  \"totalprice\": 340,\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-12-10\",\r\n    \"checkout\": \"2026-12-12\"\r\n  },\r\n  \"additionalneeds\": \"Lunch\"\r\n}"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "PUT",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/{{bookingId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-06 – Verify Updated Booking",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "2037"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/2037"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-06_VerifyUpdatedBooking_200_OK",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/{{bookingId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-07 – Partial Update Booking (PATCH)",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "admin"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_1abp}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"firstname\": \"PatchUpdated\",\r\n  \"additionalneeds\": \"Dinner\"\r\n}"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "PATCH",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "2037"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/2037"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-07_PartialUpdateBooking_200_OK",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "admin"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_1abp}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"firstname\": \"PatchUpdated\",\r\n  \"additionalneeds\": \"Dinner\"\r\n}"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "PATCH",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/{{bookingId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-08 – Delete Booking",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "admin"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_1abp}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": ""
+        },
+        "header": [],
+        "method": "DELETE",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "3751"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/3751"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-08_DeleteBooking_200_OK",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "admin"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_1abp}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": ""
+        },
+        "header": [],
+        "method": "DELETE",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/{{bookingId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-09 – Verify Deleted Booking",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "2037"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/2037"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-09_VerifyDeletedBooking_404_NotFound",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/{{bookingId}}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-10 – Get Booking IDs with Invalid ID",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "999999999"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/999999999"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-11 – Create Booking with Missing Required Field",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"firstname\": \"Test\",\r\n  \"lastname\": \"Guest\",\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-12-10\",\r\n    \"checkout\": \"2026-12-12\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-12 – Create booking with checkout date before check-in date",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"firstname\": \"Test\",\r\n  \"lastname\": \"Guest\",\r\n  \"totalprice\": 150,\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-12-15\",\r\n    \"checkout\": \"2026-12-10\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-13 – Create a Booking with an Invalid Data Type for totalprice",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"firstname\": \"Test\",\r\n  \"lastname\": \"Guest\",\r\n  \"totalprice\": \"one hundred\",\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-12-10\",\r\n    \"checkout\": \"2026-12-12\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "method": "POST",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-14 – Request a Booking Using a Malformed Booking ID",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "abc!"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/abc!"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-15 – Attempt to Update a Booking Without Authentication",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"firstname\": \"NoAuthUpdate\",\r\n  \"lastname\": \"TestGuest\",\r\n  \"totalprice\": 250,\r\n  \"depositpaid\": true,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-12-10\",\r\n    \"checkout\": \"2026-12-12\"\r\n  },\r\n  \"additionalneeds\": \"Dinner\"\r\n}"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "method": "PUT",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "1129"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking/1129"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-16-Test-Invalid-Booking-Date",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"firstname\": \"QA\",\r\n  \"lastname\": \"InvalidDate\",\r\n  \"totalprice\": 4000,\r\n  \"depositpaid\": false,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-12-10\",\r\n    \"checkout\": \"2026-12-08\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TC-API-17-Test-Overlapping-Booking",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"firstname\": \"QA\",\r\n  \"lastname\": \"OverlapTest\",\r\n  \"totalprice\": 4000,\r\n  \"depositpaid\": false,\r\n  \"bookingdates\": {\r\n    \"checkin\": \"2026-12-11\",\r\n    \"checkout\": \"2026-12-13\"\r\n  },\r\n  \"additionalneeds\": \"Breakfast\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking"
+          ],
+          "protocol": "https",
+          "raw": "https://restful-booker.herokuapp.com/booking"
+        }
+      },
+      "response": []
+    }
+  ]
+}

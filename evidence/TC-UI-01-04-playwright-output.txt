@@ -1,0 +1,39 @@
+﻿
+Running 4 tests using 1 worker
+
+  ok 1 tests\first-test.spec.js:3:1 › TC-UI-01: Verify Single Room details (5.5s)
+  ok 2 tests\first-test.spec.js:23:1 › TC-UI-02: Verify booking panel opens after Reserve Now (4.1s)
+Booking form fields: [
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "name": "firstname",
+    "placeholder": "Firstname",
+    "ariaLabel": "Firstname"
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "name": "lastname",
+    "placeholder": "Lastname",
+    "ariaLabel": "Lastname"
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "name": "email",
+    "placeholder": "Email",
+    "ariaLabel": "Email"
+  },
+  {
+    "tag": "INPUT",
+    "type": "text",
+    "name": "phone",
+    "placeholder": "Phone",
+    "ariaLabel": "Phone"
+  }
+]
+  ok 3 tests\first-test.spec.js:38:1 › TC-UI-03: Inspect booking form fields (4.4s)
+  ok 4 tests\first-test.spec.js:58:1 › TC-UI-04: Verify required-field validation (5.0s)
+
+  4 passed (21.5s)

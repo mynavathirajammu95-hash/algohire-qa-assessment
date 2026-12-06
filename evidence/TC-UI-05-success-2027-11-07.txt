@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+  ok 1 tests\first-test.spec.js:85:1 › TC-UI-05: Verify booking confirmation with valid details (3.6s)
+TEST DATES: 2027-11-07 to 2027-11-08
+BOOKING REQUEST BODY: {"roomid":1,"firstname":"Test","lastname":"User","depositpaid":false,"bookingdates":{"checkin":"2027-11-07","checkout":"2027-11-08"},"email":"test.user@example.com","phone":"01234567890"}
+BOOKING RESPONSE STATUS: 201
+BOOKING RESPONSE BODY: {"bookingdates":{"checkin":"2027-11-07","checkout":"2027-11-08"},"bookingid":7,"depositpaid":false,"firstname":"Test","lastname":"User","roomid":1}
+
+  1 passed (4.8s)
